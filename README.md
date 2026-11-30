@@ -15,7 +15,7 @@ A simple Python application for managing student details and marks. Student reco
 student-record-management/
 |
 |-- main.py       # Menu and user input
-|-- model.py      # Student class and SQL table structure
+|-- model.py      # Student class
 |-- student.py    # Total, percentage and grade calculation
 |-- manager.py    # Add, view, update and delete operations
 |-- storage.py    # Read and write CSV records
@@ -32,7 +32,7 @@ student-record-management/
 2. `main.py` collects and checks the required input.
 3. `StudentManager` performs the selected operation.
 4. `storage.py` reads or saves records in `students.csv`.
-5. `StudentReport` calculates total marks, percentage and grade when details are displayed.
+5. `StudentReport` calculates total marks, percentage and grade.
 6. The menu continues until Exit is selected.
 
 ## Features
@@ -45,11 +45,19 @@ student-record-management/
 - Calculate total, percentage and grade
 - Check roll numbers and marks before saving
 
+### Subjects
+
+- Maths
+- Science
+- English
+- Computer
+- Social
+
 Roll numbers must be positive and unique. Marks must be whole numbers from 0 to 100.
 
 ## Grade Calculation
 
-Grades are based on the average of Maths, Science and English marks.
+Grades are based on the average marks of all five subjects.
 
 | Average Marks | Grade |
 |---|---|
@@ -63,7 +71,7 @@ Grades are based on the average of Maths, Science and English marks.
 ## How to Run
 
 1. Install Python 3.
-2. Open CMD or a terminal in this project folder.
+2. Open CMD or a terminal in the project folder.
 3. Run:
 
 ```bash
@@ -74,4 +82,4 @@ Keep `students.csv` in the project folder. No external Python packages are requi
 
 ## Data Storage
 
-The application uses `students.csv` for actual record storage. `model.py` also contains the SQL table definition to document the student table structure. The current program does not connect to an SQLite database.
+The application uses `students.csv` to store student records. The `storage.py` file handles reading and writing student data.
