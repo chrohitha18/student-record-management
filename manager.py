@@ -1,26 +1,47 @@
 from model import Student
 from student import StudentReport
 import storage
-
 SUBJECTS = ["Maths", "Science", "English", "Computer", "Social"]
 
 class StudentManager:
+
     def __init__(self):
         self.students = []
         self.load_students()
 
+    # Load student records from CSV file
     def load_students(self):
         records = storage.load_students()
 
         for record in records:
-            marks = {}
+            try:
+                roll_no = int(record["roll_no"])
+                name = record["name"]
 
-            for subject in SUBJECTS:
-                marks[subject] = int(record[subject])
+                if roll_no <= 0 or not name:
+                    print("Invalid student record.")
+                    continue
 
-            student = Student(int(record["roll_no"]), record["name"], marks)
-            self.students.append(student)
+                marks = {}
 
+                for subject in SUBJECTS:
+                    mark = int(record[subject])
+
+                    if mark < 0 or mark > 100:
+                        raise ValueError
+
+                    marks[subject] = mark
+
+                if self.find_student(roll_no) is None:
+                    student = Student(roll_no, name, marks)
+                    self.students.append(student)
+                else:
+                    print("Duplicate roll number found.")
+
+            except (ValueError, KeyError, TypeError):
+                print("Invalid student record. Skipping record.")
+
+    # Save student records to CSV file
     def save_students(self):
         records = []
 
@@ -34,8 +55,10 @@ class StudentManager:
                 record[subject] = student.marks[subject]
 
             records.append(record)
+
         return storage.save_students(records)
 
+    # Find student using roll number
     def find_student(self, roll_no):
         for student in self.students:
             if student.roll_no == roll_no:
@@ -43,6 +66,7 @@ class StudentManager:
 
         return None
 
+    # Add a new student
     def add_student(self, roll_no, name, marks):
         if self.find_student(roll_no):
             print("Roll number already exists.")
@@ -57,6 +81,7 @@ class StudentManager:
             self.students.remove(student)
             print("Error adding student.")
 
+    # View one student
     def view_student(self, roll_no):
         student = self.find_student(roll_no)
 
@@ -65,6 +90,7 @@ class StudentManager:
         else:
             print("Student not found.")
 
+    # View all students
     def view_all_students(self):
         if not self.students:
             print("No student records found.")
@@ -73,6 +99,7 @@ class StudentManager:
         for student in self.students:
             StudentReport(student).display()
 
+    # Update student marks
     def update_marks(self, roll_no, subject, new_mark):
         student = self.find_student(roll_no)
 
@@ -93,6 +120,7 @@ class StudentManager:
             student.marks[subject] = old_mark
             print("Error updating marks.")
 
+    # Delete a student
     def delete_student(self, roll_no):
         student = self.find_student(roll_no)
 
