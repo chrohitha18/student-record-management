@@ -1,15 +1,12 @@
 import csv
 import os
 
-# Keep the CSV file in the same folder as this Python file.
 FILE_NAME = os.path.join(os.path.dirname(__file__), "students.csv")
 FIELDS = ["roll_no", "name", "Maths", "Science", "English"]
-
 
 def load_students():
     if not os.path.exists(FILE_NAME):
         return []
-
     students = []
 
     try:
